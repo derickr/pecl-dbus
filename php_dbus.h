@@ -70,7 +70,7 @@
 
 # define DBUS_ZEND_OBJECT_SET_HANDLERS(_objPtr, _objType) \
     do { \
-        dbus_object_handlers_##_objType.offset = XtOffsetOf(php_##_objType##_obj, std); \
+        dbus_object_handlers_##_objType.offset = offsetof(php_##_objType##_obj, std); \
         dbus_object_handlers_##_objType.free_obj = \
             (zend_object_free_obj_t) dbus_object_free_storage_##_objType; \
         _objPtr->std.handlers = &dbus_object_handlers_##_objType; \
@@ -93,7 +93,7 @@
         } \
     } while(0)
 
-#define DBUS_GET_OBJECT(class_entry, o) (class_entry *)((char *)o - XtOffsetOf(class_entry, std))
+#define DBUS_GET_OBJECT(class_entry, o) (class_entry *)((char *)o - offsetof(class_entry, std))
 #define DBUS_ZVAL_GET_OBJECT(class_entry, z) DBUS_GET_OBJECT(class_entry, Z_OBJ_P(z))
 
 
